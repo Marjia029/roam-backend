@@ -1,0 +1,25 @@
+# Dev services. Host port 5433 avoids clashing with the locally installed
+# PostgreSQL on 5432. Redis is served by the machine's existing instance on
+# 6379; a container is defined here (port 6380) for machines without one.
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: roam
+      POSTGRES_PASSWORD: roam
+      POSTGRES_DB: roam
+    ports:
+      - "5433:5432"
+    volumes:
+      # postgres:18 image keeps data in a version subdir under /var/lib/postgresql;
+      # mounting at .../data breaks initdb
+      - pgdata:/var/lib/postgresql
+
+  redis:
+    image: redis:7
+    ports:
+      - "6380:6379"
+    profiles: ["redis"]
+
+volumes:
+  pgdata:
