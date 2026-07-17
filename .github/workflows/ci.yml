@@ -83,4 +83,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Trigger Render deploy
-        run: curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          # Skip (don't fail) if the deploy hook secret hasn't been added yet.
+          if [ -z "$HOOK" ]; then
+            echo "RENDER_DEPLOY_HOOK_URL secret is not set — skipping deploy."
+            echo "Add it in GitHub → Settings → Secrets and variables → Actions."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK"
