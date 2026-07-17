@@ -8,6 +8,7 @@ click-plugins==1.1.1.2
 click-repl==0.3.0
 colorama==0.4.6
 Django==6.0.6
+gunicorn==23.0.0
 django-environ==0.14.0
 django-redis==7.0.0
 djangorestframework==3.17.1
@@ -31,3 +32,4 @@ tzdata==2026.2
 tzlocal==5.4.4
 vine==5.1.0
 wcwidth==0.8.2
+whitenoise==6.9.0
